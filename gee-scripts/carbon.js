@@ -18,6 +18,17 @@ var co2e = carbon.multiply(3.67).rename('CO2e_t_per_ha');
 Map.centerObject(pilot, 12);
 Map.addLayer(co2e, { min: 0, max: 400, palette: ['white', 'yellow', 'orange', 'red'] }, 'CO2e (t/ha)');
 
+
+try {
+  const res = await fetch('/api/credits');
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const data = await res.json();
+  setCredits(data);
+} catch (err) {
+  console.error('Failed to load credits', err);
+  setError('Could not load carbon credits. Please try again.');
+}
+
 var meanCo2e = co2e.reduceRegion({
     reducer: ee.Reducer.mean(),
     geometry: pilot, scale: 10, maxPixels: 1e9
