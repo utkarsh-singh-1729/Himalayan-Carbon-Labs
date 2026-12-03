@@ -3,7 +3,7 @@
 
 A satellite-based MRV dashboard designed to help Uttarakhand's farmers and Van Panchayats. 
 
-We built this during Hacktoberfest to solve a real problem: measuring forest biomass is expensive, but our open-source stack makes it accessible for rural communities.
+We built this solve a real problem: measuring forest biomass is expensive, but our open-source stack makes it accessible for rural communities.
 
 
 ##  What's inside?
